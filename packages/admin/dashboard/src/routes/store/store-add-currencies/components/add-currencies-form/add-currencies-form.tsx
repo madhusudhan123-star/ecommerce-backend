@@ -52,14 +52,17 @@ export const AddCurrenciesForm = ({
   })
 
   const {
-    currencies,
-    count,
+    currencies: allCurrencies,
+    count: allCount,
     isPending: isLoading,
     isError,
     error,
   } = useCurrencies(searchParams, {
     placeholderData: keepPreviousData,
   })
+
+  const currencies = allCurrencies?.filter((c) => c.code === "INR")
+  const count = currencies?.length ?? 0
 
   const form = useForm<zod.infer<typeof AddCurrenciesSchema>>({
     defaultValues: {

@@ -1,3 +1,25 @@
+<!-- Summary of everything done so far                                                                                                               
+                                                                                                                                                  
+  Backend (ecommerce/backend — Medusa v2 monorepo source):                                                                                        
+                                                                                                                                                  
+  1. Created medusa-config.js — configured database URL, SSL, CORS, JWT/cookie secrets                                                            
+  2. Created .env — set Neon PostgreSQL URL and secrets                                                                                           
+  3. Added @medusajs/medusa: workspace:* to root package.json dependencies so the Medusa CLI recognizes this as a Medusa project                  
+  4. Added dev and migrate scripts to package.json for easy running                                                                               
+  5. Fixed SSL issue — changed databaseDriverOptions to use { connection: { ssl: { rejectUnauthorized: false } } } (correct MikroORM format)      
+  6. Added NODE_TLS_REJECT_UNAUTHORIZED=0 to the scripts for Neon compatibility                                                                   
+  7. Ran migrations successfully — all 15+ modules migrated to Neon database                                                                      
+  8. Built the draft-order plugin (just now)                                                                                                      
+                                                                                                                                                  
+  Frontend (ecommerce/frontend — Next.js storefront):                                                                                             
+                                                              
+  1. Created .env.local — pointed to http://localhost:9000, set placeholder for publishable API key                                               
+                                                              
+  Next steps remaining:                                                                                                                           
+  - Run yarn dev in backend → get publishable API key from http://localhost:9000/app
+  - Set the key in frontend/.env.local                                                                                                            
+  - Run npm run dev in frontend -->
+
 # Medusa Core
 
 Open-source commerce platform. TypeScript monorepo with 30+ modular commerce packages.
@@ -339,3 +361,7 @@ import {
   MedusaResponse,
 } from "@medusajs/framework/http"
 ```
+
+
+
+

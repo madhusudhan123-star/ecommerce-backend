@@ -33,7 +33,7 @@ describe("/admin/gift-cards", () => {
       await manager.insert(Region, {
         id: "test-region",
         name: "Test Region",
-        currency_code: "usd",
+        currency_code: "inr",
         tax_rate: 0,
       })
       await manager.insert(GiftCard, {
